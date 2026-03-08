@@ -1,8 +1,26 @@
 <?php
 
+/**
+ * Security & Input Validation Functions
+ */
+
 function sanitize($data) {
-    global $conn;
-    return mysqli_real_escape_string($conn, trim(htmlspecialchars($data)));
+    if (is_array($data)) {
+        return array_map('sanitize', $data);
+    }
+    return htmlspecialchars(trim($data), ENT_QUOTES, 'UTF-8');
+}
+
+function validateEmail($email) {
+    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+function validateUrl($url) {
+    return filter_var($url, FILTER_VALIDATE_URL) !== false;
+}
+
+function validateInteger($value) {
+    return filter_var($value, FILTER_VALIDATE_INT) !== false;
 }
 
 function createSlug($string) {
@@ -14,6 +32,10 @@ function redirect($url) {
     header("Location: " . $url);
     exit();
 }
+
+/**
+ * Authentication Functions
+ */
 
 function isLoggedIn() {
     return isset($_SESSION['user_id']);
