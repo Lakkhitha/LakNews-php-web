@@ -1,0 +1,48 @@
+# Composer
+/vendor
+composer.lock
+composer.phar
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn.lock
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Cache
+cache/
+tmp/
+
+# Session files
+sessions/
+
+# Database files
+*.sql
+!laknews.sql
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (if storing locally)
+uploads/
+
+# Build
+dist/
+build/
